@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { cacheTag } from "next/cache";
 import { Bebas_Neue } from "next/font/google";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { readBoard } from "@/lib/db";
 import "./globals.css";
 
@@ -11,8 +12,6 @@ const bebas = Bebas_Neue({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
-  cacheTag("site-title");
   const data = await readBoard();
   return {
     title: data.title,
@@ -20,10 +19,18 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+async function DynamicMarker() {
+  await connection();
+  return null;
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={bebas.variable}>
-      <body>{children}</body>
+      <body>
+        <Suspense fallback={null}><DynamicMarker /></Suspense>
+        {children}
+      </body>
     </html>
   );
 }

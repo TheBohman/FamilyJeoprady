@@ -7,8 +7,11 @@ export async function savePlayers(players: Player[]): Promise<Player[]> {
     body: JSON.stringify(players),
   });
   if (!response.ok) {
-    const body: { error: string } = await response.json();
-    throw new Error(body.error);
+    const body: unknown = await response.json().catch(() => null);
+    const message = body && typeof body === "object" && "error" in body && typeof body.error === "string"
+      ? body.error
+      : `Could not save players (${response.status}).`;
+    throw new Error(message);
   }
   return response.json();
 }

@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
 import { readBoard, writeBoard } from "@/lib/db";
 import type { BoardData, Category, Question } from "@/lib/types";
 
@@ -72,6 +71,5 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Invalid board data" }, { status: 400 });
   }
   const saved = await writeBoard(data);
-  revalidateTag("site-title", { expire: 0 });
   return NextResponse.json(saved);
 }

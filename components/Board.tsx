@@ -38,8 +38,11 @@ export default function Board({ data }: { data: BoardData }) {
         body: JSON.stringify(action),
       });
       if (!response.ok) {
-        const body: { error: string } = await response.json();
-        throw new Error(body.error);
+        const body: unknown = await response.json().catch(() => null);
+        const message = body && typeof body === "object" && "error" in body && typeof body.error === "string"
+          ? body.error
+          : `Could not save game progress (${response.status}).`;
+        throw new Error(message);
       }
       const saved: GameProgress = await response.json();
       setProgress(saved);

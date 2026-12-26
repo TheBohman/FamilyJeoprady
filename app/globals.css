@@ -1,49 +1,496 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  margin: 0;
+  padding: 1rem 0 3rem;
+  background: black;
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- Game board (ported from the original jeopradale.html) ---------- */
+
+.game_layout {
+  margin: auto;
+  max-width: 100%;
+}
+
+.game_layout.has_players {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  width: 77rem;
+  padding: 0 1rem;
+}
+
+.game_sidebar {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.players_panel {
+  padding: 1rem;
+  border: 1px solid #444;
+  color: white;
+  background: #111;
+}
+
+.players_panel h2 {
+  margin: 0;
+  color: #ffbf28;
+}
+
+.players_panel ol {
+  list-style: none;
+  padding: 0;
+}
+
+.players_panel li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid #444;
+}
+
+.players_panel li[aria-current="true"] {
+  background: #292100;
+  color: #ffbf28;
+}
+
+.player_marker {
+  width: 0.8rem;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.player_name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.player_order_controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.players_panel a {
+  color: #ffbf28;
+}
+
+@media (max-width: 48rem) {
+  .game_layout.has_players {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game_sidebar {
+    position: static;
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
+.jd_container {
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  gap: 1rem;
+  margin: auto;
+  width: 60rem;
+  max-width: 100%;
 }
 
-* {
+.cols {
+  display: grid;
+  gap: 1rem;
+}
+
+.round_selector {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.game_toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: white;
+}
+
+.game_error {
+  margin: 0.5rem 0;
+  color: #ff6b6b;
+  font: 1rem/1.4 system-ui, sans-serif;
+  text-shadow: none;
+}
+
+.round_selector button {
+  background: #020e7d;
+  color: #ffbf28;
+  border: 1px solid #ffbf28;
+  padding: 0.6rem 1rem;
+  font: bold 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.round_selector button[aria-pressed="true"] {
+  background: #ffbf28;
+  color: #020e7d;
+}
+
+.jd_cell {
+  display: flex;
+}
+
+.jd_cell > .block {
+  flex: 1;
+}
+
+.block {
+  position: relative;
+  min-height: 8.5rem;
+  padding: 1rem;
+  padding-top: 1.2rem;
+  background: #020e7d;
+  color: white;
+  text-align: center;
+  font-size: 5.7rem;
+  line-height: 6.4rem;
+  font-family: var(--font-bebas), "Bebas Neue", fantasy;
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  width: 100%;
+  text-shadow: 5px 5px 1px black;
+  cursor: pointer;
+  user-select: none;
 }
 
-a {
+.block.row_odd {
+  background: var(--row-odd-color);
+  color: var(--row-odd-text-color);
+}
+
+.block.row_even {
+  background: var(--row-even-color);
+  color: var(--row-even-text-color);
+}
+
+.header .block {
+  background: var(--row-header-color);
+  font-size: 3.2rem;
+  line-height: 0.95;
+  color: var(--row-header-text-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  cursor: default;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.tile_button {
+  width: 100%;
+  min-height: 6.4rem;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+.tile_button:disabled {
+  cursor: default;
+}
+
+/* Fills the whole viewport when a tile is selected, like the original */
+.face.back {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.face .content {
+  width: 90%;
+  max-width: 70rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  margin: auto;
+  color: inherit;
+  text-transform: uppercase;
+  font-family: math, serif;
+  font-weight: bold;
+  font-size: clamp(1.75rem, 4.5vw, 4rem);
+  line-height: 1.25;
+  text-shadow: 4px 4px 1px black;
+}
+
+.question_face {
+  cursor: default;
+}
+
+.answer_context {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font: bold clamp(1.1rem, 2.5vw, 2rem)/1.3 system-ui, sans-serif;
+  text-shadow: none;
+}
+
+.question_actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.question_action {
+  align-self: center;
+  background: #ffbf28;
+  color: #020e7d;
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.6rem 1rem;
+  font: bold 1.1rem system-ui, sans-serif;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.question_action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.question_timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: system-ui, sans-serif;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-shadow: none;
+  cursor: default;
+}
+
+.question_timer button {
+  background: #ffbf28;
+  color: #020e7d;
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.5rem 1rem;
+  font: bold 1.1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.question_timer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.admin_link {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  color: #ffbf28;
+  opacity: 0.6;
+  font-size: 0.85rem;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.admin_link:hover {
+  opacity: 1;
 }
+
+/* ---------- Admin ---------- */
+
+.admin {
+  color: white;
+  width: 70rem;
+  max-width: 100%;
+  margin: auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin a {
+  color: #ffbf28;
+}
+
+.admin h1 {
+  font-family: var(--font-bebas), "Bebas Neue", fantasy;
+  color: #ffbf28;
+  font-size: 3rem;
+  margin: 0;
+}
+
+.admin h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.admin_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin_status {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.admin_status.error {
+  color: #ff6b6b;
+}
+
+.admin_round {
+  border: 1px solid #333;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin_category {
+  background: #0a1560;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin_category_head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.admin_category_head input {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.admin_players {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.admin_players li {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  cursor: grab;
+}
+
+.admin_players li.dragging {
+  opacity: 0.5;
+}
+
+.player_drag_handle {
+  align-self: center;
+  font-size: 1.5rem;
+  user-select: none;
+}
+
+.admin_players label {
+  flex: 1;
+}
+
+.admin_question {
+  display: grid;
+  grid-template-columns: 4rem 1fr 1fr auto;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.admin_question .value {
+  font-family: var(--font-bebas), "Bebas Neue", fantasy;
+  color: #ffbf28;
+  font-size: 1.5rem;
+  padding-top: 0.3rem;
+}
+
+.admin input,
+.admin select,
+.admin textarea {
+  width: 100%;
+  background: #111;
+  color: white;
+  border: 1px solid #444;
+  padding: 0.4rem 0.5rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.admin input[type="color"] {
+  width: 4rem;
+  height: 2.5rem;
+  padding: 0.2rem;
+  cursor: pointer;
+}
+
+.admin textarea {
+  resize: vertical;
+  min-height: 3.5rem;
+}
+
+.admin button {
+  background: #ffbf28;
+  color: #020e7d;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin button.secondary {
+  background: transparent;
+  color: #ffbf28;
+  border: 1px solid #ffbf28;
+}
+
+.admin button.danger {
+  background: transparent;
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+}
+
+.admin button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.loading {
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+

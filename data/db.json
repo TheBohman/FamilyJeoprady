@@ -1,0 +1,475 @@
+{
+  "title": "Christmas Jeopardy!",
+  "rowColors": {
+    "header": "#c28900",
+    "odd": "#027d1c",
+    "even": "#7d0202"
+  },
+  "textColors": {
+    "header": "#ffffff",
+    "odd": "#ffffff",
+    "even": "#ffffff"
+  },
+  "roundMode": "single",
+  "headers": [
+    {
+      "id": "h1",
+      "col": 1,
+      "for_round": 1,
+      "t": "Christmas Movies "
+    },
+    {
+      "id": "h2",
+      "col": 2,
+      "for_round": 1,
+      "t": "Draw It Out "
+    },
+    {
+      "id": "h3",
+      "col": 3,
+      "for_round": 1,
+      "t": "Christmas Songs"
+    },
+    {
+      "id": "h4",
+      "col": 4,
+      "for_round": 2,
+      "t": "Marines"
+    },
+    {
+      "id": "h5",
+      "col": 5,
+      "for_round": 2,
+      "t": "Favorite Music"
+    },
+    {
+      "id": "h6",
+      "col": 6,
+      "for_round": 2,
+      "t": "Obscure Pinochle Rules"
+    },
+    {
+      "id": "h7",
+      "col": 7,
+      "for_round": 3,
+      "t": "Final {siteTitle}"
+    },
+    {
+      "id": "h_1af82494-aa34-4ce0-b6e5-9e40b3ea6183",
+      "col": 8,
+      "for_round": 1,
+      "t": "Act It Out "
+    },
+    {
+      "id": "h_ec07637f-e277-485d-95e3-12fa4cca4320",
+      "col": 9,
+      "for_round": 1,
+      "t": "Christmas Traditions"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "col": 1,
+      "row": 1,
+      "for_round": 1,
+      "q": "Name the Movie: \"God bless us, everyone!\"",
+      "a": "A Christmas Carol "
+    },
+    {
+      "id": "q2",
+      "col": 1,
+      "row": 2,
+      "for_round": 1,
+      "q": "In Rudolph the Red-Nosed Reindeer, what career option does Hermey the elf dream about?",
+      "a": "Dentistry "
+    },
+    {
+      "id": "q3",
+      "col": 1,
+      "row": 3,
+      "for_round": 1,
+      "q": "Name the Movie: \"The best way to spread Christmas cheer is singing loud for all to hear\". ",
+      "a": "Elf"
+    },
+    {
+      "id": "q4",
+      "col": 1,
+      "row": 4,
+      "for_round": 1,
+      "q": "In The Santa Clause, what is the name of the elf whose name Scott Calvin can never remember? ",
+      "a": "Bernard"
+    },
+    {
+      "id": "q5",
+      "col": 1,
+      "row": 5,
+      "for_round": 1,
+      "q": "Name the Movie: \"Fra-gee-lay. It must be Italian!\"",
+      "a": "A Christmas Story"
+    },
+    {
+      "id": "q6",
+      "col": 2,
+      "row": 1,
+      "for_round": 1,
+      "q": "Get your drawing prompt card from Lisa. ",
+      "a": "Reindeer "
+    },
+    {
+      "id": "q7",
+      "col": 2,
+      "row": 2,
+      "for_round": 1,
+      "q": "Get your drawing prompt card from Lisa. ",
+      "a": "Mrs. Claus"
+    },
+    {
+      "id": "q8",
+      "col": 2,
+      "row": 3,
+      "for_round": 1,
+      "q": "Get your drawing prompt card from Lisa. ",
+      "a": "The Polar Express "
+    },
+    {
+      "id": "q9",
+      "col": 2,
+      "row": 4,
+      "for_round": 1,
+      "q": "Get your drawing prompt card from Lisa. ",
+      "a": "Stockings Hung by the Chimney with Care "
+    },
+    {
+      "id": "q10",
+      "col": 2,
+      "row": 5,
+      "for_round": 1,
+      "q": "Get your drawing prompt card from Lisa. ",
+      "a": "Decorating a Gingerbread House "
+    },
+    {
+      "id": "q11",
+      "col": 3,
+      "row": 1,
+      "for_round": 1,
+      "q": "According to the song \"Jingle Bells\", what are we riding in? ",
+      "a": "A One-Horse Open Sleigh "
+    },
+    {
+      "id": "q12",
+      "col": 3,
+      "row": 2,
+      "for_round": 1,
+      "q": "In the song \"I Want a Hippopotamus for Christmas\", how do we get the hippo into the house? ",
+      "a": "Bring Him Through the Front Door"
+    },
+    {
+      "id": "q13",
+      "col": 3,
+      "row": 3,
+      "for_round": 1,
+      "q": "According to the \"12 Days of Christmas\", what did your true love give you on the 8th day? ",
+      "a": "8 Maids-a-Milking"
+    },
+    {
+      "id": "q14",
+      "col": 3,
+      "row": 4,
+      "for_round": 1,
+      "q": "In the song \"Nuttin' for Christmas\" what does the boy fill the sugar bowl with? ",
+      "a": "Ants"
+    },
+    {
+      "id": "q15",
+      "col": 3,
+      "row": 5,
+      "for_round": 1,
+      "q": "What is the most popular children's Christmas song? ",
+      "a": "Rudolph the Red-Nosed Reindeer"
+    },
+    {
+      "id": "q16",
+      "col": 4,
+      "row": 1,
+      "for_round": 2,
+      "q": "This is the Marine Corp birthday.",
+      "a": "November 10th"
+    },
+    {
+      "id": "q17",
+      "col": 4,
+      "row": 2,
+      "for_round": 2,
+      "q": "What state do you go to sunny Boot Camp in when you're from the West side of the Mississippi",
+      "a": "California"
+    },
+    {
+      "id": "q18",
+      "col": 4,
+      "row": 3,
+      "for_round": 2,
+      "q": "Finish this common saying \"once a marine, _________\"",
+      "a": "Always a marine"
+    },
+    {
+      "id": "q19",
+      "col": 4,
+      "row": 4,
+      "for_round": 2,
+      "q": "This Looney Toon enlisted in the Marine Corp in 1943, worked his way through the ranks until he made it to Master Sergeant and still is regarded as an Honorary Marine",
+      "a": "Bugs Bunny"
+    },
+    {
+      "id": "q20",
+      "col": 4,
+      "row": 5,
+      "for_round": 2,
+      "q": "This European canine is the Marine Corps mascot",
+      "a": "French Bulldog"
+    },
+    {
+      "id": "q21",
+      "col": 5,
+      "row": 1,
+      "for_round": 2,
+      "q": "The plane crash that killed the Big Bopper, Richie Valens, and this artist is the topic for the song \"American Pie\"",
+      "a": "Buddy Holly"
+    },
+    {
+      "id": "q22",
+      "col": 5,
+      "row": 2,
+      "for_round": 2,
+      "q": "Although they put California Surf pop on the map, the front man of this band was famously close friends with Marilyn Manson",
+      "a": "The Beach Boys"
+    },
+    {
+      "id": "q23",
+      "col": 5,
+      "row": 3,
+      "for_round": 2,
+      "q": "\"The legend lives on from the Chippewa on down of the big lake the call Gitche Gumme\" is the opening lines to this famous vessel, I mean verse.",
+      "a": "The Wreck of the Edmund Fitzgerald"
+    },
+    {
+      "id": "q24",
+      "col": 5,
+      "row": 4,
+      "for_round": 2,
+      "q": "This song is the story of a boy trying to wake up his date who fell asleep watching a movie, but now it's 4AM and they're in trouble deep.",
+      "a": "Wake up little Susie"
+    },
+    {
+      "id": "q25",
+      "col": 5,
+      "row": 5,
+      "for_round": 2,
+      "q": "Finish this lyric \"son you're gonna drive me to drinking if you don't stop driving that _________\"",
+      "a": "Hot Rod Lincoln"
+    },
+    {
+      "id": "q26",
+      "col": 6,
+      "row": 1,
+      "for_round": 2,
+      "q": "You are clearly cheating if you get these two cards, that make up a double pinochle, more than once in a tournament",
+      "a": "Queen of Spades and Jack of Diamonds"
+    },
+    {
+      "id": "q27",
+      "col": 6,
+      "row": 2,
+      "for_round": 2,
+      "q": "Playing at Dale & Maryia's home you don't necessarily need this to open the bid",
+      "a": "Marriage"
+    },
+    {
+      "id": "q28",
+      "col": 6,
+      "row": 3,
+      "for_round": 2,
+      "q": "This is how much a double family in every suit is worth",
+      "a": "280"
+    },
+    {
+      "id": "q29",
+      "col": 6,
+      "row": 4,
+      "for_round": 2,
+      "q": "If you are dealt with this many 9's you are able to have a re-deal",
+      "a": "6, or 5 with no counters"
+    },
+    {
+      "id": "q30",
+      "col": 6,
+      "row": 5,
+      "for_round": 2,
+      "q": "When you shoot the moon, this person has to take the last trick... . Looking at you Lindsay!",
+      "a": "The bidder"
+    },
+    {
+      "id": "q31",
+      "col": 7,
+      "row": 1,
+      "for_round": 3,
+      "q": "This is the nickname that Dale gave his Triumph TR 4.",
+      "a": "Trudy"
+    },
+    {
+      "id": "q_ae43e621-0e42-4cab-8c4c-0bfd18e2593f",
+      "col": 8,
+      "row": 1,
+      "for_round": 1,
+      "q": "Get your acting prompt card from Lisa. ",
+      "a": "Making Hot Cocoa"
+    },
+    {
+      "id": "q_d6625276-2967-4eb6-91af-363fbcace949",
+      "col": 8,
+      "row": 2,
+      "for_round": 1,
+      "q": "Get your acting prompt card from Lisa. ",
+      "a": "Wrapping Presents"
+    },
+    {
+      "id": "q_3d00493a-bce4-4125-a8f9-3f779c0a495d",
+      "col": 8,
+      "row": 3,
+      "for_round": 1,
+      "q": "Get your acting prompt card from Lisa. ",
+      "a": "A Snowball Fight"
+    },
+    {
+      "id": "q_39b160a4-7357-49d5-bc18-4de9f509324b",
+      "col": 8,
+      "row": 4,
+      "for_round": 1,
+      "q": "Get your acting prompt card from Lisa. ",
+      "a": "Writing Santa a Letter "
+    },
+    {
+      "id": "q_481615b6-e27b-41cf-98de-71a0457d5c9c",
+      "col": 8,
+      "row": 5,
+      "for_round": 1,
+      "q": "Get your acting prompt card from Lisa. ",
+      "a": "Christmas Carolers "
+    },
+    {
+      "id": "q_831d2702-386d-4c5e-926d-c23e26ee0709",
+      "col": 9,
+      "row": 1,
+      "for_round": 1,
+      "q": "People in Spain eat 12 of these fruits at midnight on New Years Eve for good luck in the coming year. ",
+      "a": "Grapes "
+    },
+    {
+      "id": "q_9bcda031-d17b-4929-86b1-25b8f2d8b8fd",
+      "col": 9,
+      "row": 2,
+      "for_round": 1,
+      "q": "What star-shaped candy container do Spanish children break open during Los Posadas? ",
+      "a": "A Piñata"
+    },
+    {
+      "id": "q_392f4aa8-a527-4d1a-bd1d-f6338a6024db",
+      "col": 9,
+      "row": 3,
+      "for_round": 1,
+      "q": "Where do many Australian families go for a Christmas Day Barbeque? ",
+      "a": "The Beach "
+    },
+    {
+      "id": "q_d2bbe5ff-2698-4966-b7b3-01e5e4172747",
+      "col": 9,
+      "row": 4,
+      "for_round": 1,
+      "q": "What snack do children in the Netherlands leave in their shoes for Sinterklaas's white horse? ",
+      "a": "A Carrot "
+    },
+    {
+      "id": "q_d7462f05-8e93-4eed-b5a4-0dbe83f2d1f5",
+      "col": 9,
+      "row": 5,
+      "for_round": 1,
+      "q": "This crunchy vegetable ornament is sometimes hidden inside German Christmas trees. What is it? ",
+      "a": "A Pickle "
+    },
+    {
+      "id": "q_8936d002-bfca-412b-96a4-861c9f232b90",
+      "col": 1,
+      "row": 6,
+      "for_round": 1,
+      "q": "What animals block the train tracks in The Polar Express? ",
+      "a": "Caribou"
+    },
+    {
+      "id": "q_bbdee551-1cfc-4ae1-81df-b543faecb369",
+      "col": 2,
+      "row": 6,
+      "for_round": 1,
+      "q": "Get your drawing prompt card from Lisa. ",
+      "a": "Matching Pajamas"
+    },
+    {
+      "id": "q_ffb1be48-7336-49db-81ca-b2dd4827f584",
+      "col": 3,
+      "row": 6,
+      "for_round": 1,
+      "q": "According to \"You're a Mean One, Mr. Grinch\", what kind of sandwich is the Grinch described as? ",
+      "a": "A Three-Decker Sauerkraut and Toadstool Sandwich with Arsenic Sauce "
+    },
+    {
+      "id": "q_4e65bea4-65fe-485b-ab3c-5557511c65a7",
+      "col": 8,
+      "row": 6,
+      "for_round": 1,
+      "q": "Get your acting prompt card from Lisa. ",
+      "a": "Elf on the Shelf "
+    },
+    {
+      "id": "q_267afa32-5246-46f8-8eec-b3ed3cf59fac",
+      "col": 6,
+      "row": 6,
+      "for_round": 2,
+      "q": "",
+      "a": ""
+    },
+    {
+      "id": "q_52e93339-d7b2-4440-90f0-c287ed324b10",
+      "col": 9,
+      "row": 6,
+      "for_round": 1,
+      "q": "What broom-riding old woman brings candy to children on January 5th? ",
+      "a": "La Befana"
+    }
+  ],
+  "players": [
+    {
+      "id": "54ca067192f0526e2a6dc035bff58db5",
+      "name": "Dad"
+    },
+    {
+      "id": "1aaec3a59f3c8852fd5ea9669b9943ce",
+      "name": "Kaden"
+    },
+    {
+      "id": "cb287a2405caa462981a7cd4376c32f0",
+      "name": "Avery"
+    },
+    {
+      "id": "a937c762f376f6a74a47cd93a6b65461",
+      "name": "Madi"
+    },
+    {
+      "id": "806be25cb4185c66dc1941b17969754c",
+      "name": "Dani"
+    }
+  ],
+  "gameProgress": {
+    "viewedQuestionIds": [],
+    "completedQuestionIds": [],
+    "activePlayerId": null
+  }
+}
